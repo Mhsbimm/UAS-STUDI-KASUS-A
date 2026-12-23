@@ -1,0 +1,132 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { color: #1d4ed8; margin-bottom: 1rem; }
+
+/* Menyembunyikan elemen yang diberi atribut hidden */
+[hidden] { display: none !important; }
+
+/* Pembatas lebar konten agar berada di tengah */
+.container { max-width: 1100px; margin: auto; padding: 0 1rem; }
+
+/* Penanda fokus saat memakai keyboard */
+:focus-visible { outline: 3px solid #e8590c; outline-offset: 2px; }
+
+/* ===== Header, navigasi, dan footer ===== */
+.site-header, .site-footer {
+  background: #172554;
+  color: white;
+  padding: 1rem 0;
+}
+
+/* Judul di kiri, menu di kanan */
+.header-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nav-list { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; }
+.site-header a, .site-footer a { color: white; text-decoration: none; }
+/* Logo di samping nama perpustakaan */
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: bold; }
+.logo { width: 44px; height: 44px; object-fit: contain; } /* proporsi logo tetap */
+.site-footer { text-align: center; }
+
+/* ===== Bagian pembuka ===== */
+/* Foto kampus dengan lapisan biru gelap agar tulisan tetap terbaca */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(10, 20, 50, 0.85), rgba(10, 20, 50, 0.25)),
+    url("../assets/senggarang.jpg") center 65% / cover;
+  background-color: #172554; /* warna cadangan jika foto gagal dimuat */
+  color: white;
+  padding: 4rem 0;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* ===== Tombol ===== */
+/* Bentuk dasar semua tombol, warnanya di bawah */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  font: inherit;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid #1d4ed8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-accent { background: #f2b544; border-color: #f2b544; color: #222; }
+.btn-ghost { border-color: white; color: white; }
+.btn-outline { background: white; color: #1d4ed8; }
+.btn-primary { background: #1d4ed8; color: white; }
+
+/* ===== Bagian halaman ===== */
+.section { padding: 3rem 0; }
+.section-alt { background: #eff6ff; } /* latar selang-seling */
+
+/* ===== Pencarian dan filter ===== */
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+/* Label di atas kolom isian */
+.field { display: flex; flex-direction: column; }
+.toolbar .field:first-child { flex: 1; } /* kotak cari dibuat paling lebar */
+label { font-weight: bold; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  border: 1px solid #777;
+  border-radius: 6px;
+}
+
+.result-count { margin: 1rem 0; }
+
+/* ===== Kartu: 3 kolom di desktop ===== */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+.card {
+  background: white;
+  padding: 1.5rem;
+  border: 1px solid #ccc;
+  border-top: 5px solid #f2b544;
+  border-radius: 8px;
+}
+.tag { font-size: 0.85rem; color: #1d4ed8; font-weight: bold; }
+
+/* ===== Tabel ===== */
+.table-wrap { overflow-x: auto; } /* mencegah halaman melebar */
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; margin-bottom: 0.5rem; } /* keterangan tabel rata kiri */
+th, td { border: 1px solid #ccc; padding: 0.6rem; text-align: left; }
+thead th { background: #1d4ed8; color: white; }
+
+/* ===== Formulir ===== */
+.contact-form { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.error { color: #b3261e; }                      /* teks pesan salah */
+[aria-invalid="true"] { border: 2px solid #b3261e; } /* kolom salah */
+.success { color: #166534; font-weight: bold; } /* pesan berhasil */
+
+/* ===== Tablet: kartu 2 kolom ===== */
+@media (max-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== Ponsel: kartu 1 kolom ===== */
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  th, td { padding: 0.4rem; font-size: 0.85rem; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perpustakaan Kampus UMRAH | Katalog Digital</title>
+  <!-- CSS eksternal -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header dan navigasi -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo UMRAH dan nama perpustakaan -->
+      <a class="brand" href="#beranda">
+        <img class="logo" src="assets/logo-umrah.png" alt="Logo UMRAH">
+        <span>Perpustakaan Kampus UMRAH</span>
+      </a>
+      <!-- Menu untuk melompat ke bagian halaman -->
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="#ringkasan">Ringkasan</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#jadwal">Jadwal</a></li>
+          <li><a href="#formulir">Tanya Kami</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bagian pembuka -->
+    <section class="hero" id="beranda" aria-labelledby="judul-hero">
+      <div class="container">
+        <h1 id="judul-hero">Perpustakaan Kampus UMRAH</h1>
+        <p>Temukan buku dan sumber digital yang mendukung perkuliahan.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#katalog">Jelajahi Katalog</a>
+          <a class="btn btn-ghost" href="#formulir">Kirim Pertanyaan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan -->
+    <section class="section" id="ringkasan" aria-labelledby="judul-ringkasan">
+      <div class="container">
+        <h2 id="judul-ringkasan">Ringkasan</h2>
+        <p class="lead">Katalog digital ini membantu mahasiswa mencari layanan dan koleksi, menyaring informasi menurut kategori, memeriksa jadwal layanan, dan mengirim pertanyaan kepada petugas.</p>
+      </div>
+    </section>
+
+    <!-- Katalog: pencarian, filter, dan tiga kartu -->
+    <section class="section section-alt" id="katalog" aria-labelledby="judul-katalog">
+      <div class="container">
+        <h2 id="judul-katalog">Katalog Informasi</h2>
+
+        <!-- Kotak pencarian, pilihan kategori, dan tombol reset -->
+        <form class="toolbar" id="form-cari" role="search">
+          <!-- Kata kunci pencarian -->
+          <div class="field">
+            <label for="cari">Cari informasi</label>
+            <input type="search" id="cari" placeholder="Contoh: jurnal, HTML, peminjaman" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="kategori">Kategori</label>
+            <select id="kategori">
+              <option value="semua">Semua</option>
+              <option value="layanan">Layanan</option>
+              <option value="koleksi">Koleksi</option>
+              <option value="digital">Digital</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-outline" id="reset">Reset</button>
+        </form>
+
+        <p class="result-count" id="jumlah-hasil" aria-live="polite">Menampilkan 3 dari 3 informasi.</p>
+
+        <!-- data-category dipakai JavaScript untuk filter -->
+        <div class="card-grid">
+          <article class="card" data-category="layanan">
+            <span class="tag">Layanan</span>
+            <h3>Peminjaman buku</h3>
+            <p>Lihat panduan peminjaman dan pengembalian koleksi.</p>
+          </article>
+          <article class="card" data-category="koleksi">
+            <span class="tag">Koleksi</span>
+            <h3>Buku teknologi web</h3>
+            <p>Temukan referensi HTML, CSS, JavaScript, dan perancangan web.</p>
+          </article>
+          <article class="card" data-category="digital">
+            <span class="tag">Digital</span>
+            <h3>Referensi digital</h3>
+            <p>Dapatkan informasi akses e-book dan jurnal.</p>
+          </article>
+        </div>
+
+        <p class="empty-message" id="pesan-kosong" hidden>Tidak ada informasi yang cocok. Coba kata kunci lain atau tekan Reset.</p>
+      </div>
+    </section>
+
+    <!-- Tabel jadwal layanan -->
+    <section class="section" id="jadwal" aria-labelledby="judul-jadwal">
+      <div class="container">
+        <h2 id="judul-jadwal">Jadwal Layanan</h2>
+        <!-- scope membantu pembaca layar mengenali judul kolom dan baris -->
+        <div class="table-wrap">
+          <table>
+            <caption>Hari dan jam layanan perpustakaan</caption>
+            <thead>
+              <tr>
+                <th scope="col">Layanan</th>
+                <th scope="col">Hari</th>
+                <th scope="col">Jam</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Peminjaman buku</th><td>Senin–Jumat</td><td>08.00–16.00</td></tr>
+              <tr><th scope="row">Pengembalian</th><td>Senin–Jumat</td><td>08.00–16.00</td></tr>
+              <tr><th scope="row">Konsultasi referensi</th><td>Rabu–Jumat</td><td>10.00–14.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulir minat -->
+    <section class="section section-alt" id="formulir" aria-labelledby="judul-formulir">
+      <div class="container container-narrow">
+        <h2 id="judul-formulir">Formulir Minat</h2>
+        <p>Semua kolom wajib diisi.</p>
+
+        <!-- novalidate: pengecekan dilakukan oleh JavaScript -->
+        <form id="form-minat" class="contact-form" novalidate>
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama" autocomplete="name" required aria-describedby="error-nama">
+            <small class="error" id="error-nama"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="error-email">
+            <small class="error" id="error-email"></small>
+          </div>
+          <div class="field">
+            <label for="topik">Topik</label>
+            <select id="topik" name="topik" required aria-describedby="error-topik">
+              <option value="">Pilih topik</option>
+              <option value="peminjaman">Peminjaman</option>
+              <option value="rekomendasi">Rekomendasi buku</option>
+              <option value="digital">Akses digital</option>
+            </select>
+            <small class="error" id="error-topik"></small>
+          </div>
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="5" required aria-describedby="error-pesan"></textarea>
+            <small class="error" id="error-pesan"></small>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim Pertanyaan</button>
+          <p class="success" id="pesan-sukses" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Perpustakaan Kampus UMRAH.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript eksternal -->
+  <script src="js/script.js"></script>
+</body>
+</html>
